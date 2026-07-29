@@ -1,50 +1,68 @@
 <!DOCTYPE html>
-<!-- saved from url=(0042)http://127.0.0.1:5500/student/STUDENT.HTML -->
+<!-- saved from url=(0040)http://127.0.0.1:5500/student/index.html -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Student Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./index_files/css2" rel="stylesheet">
   <style>
+
     :root {
-      --primary-color: #4f46e5;
+      --primary-color: #0d00ff;
       --primary-hover: #4338ca;
-      --bg-color: #f8fafc;
-      --card-bg: #ffffff;
-      --text-primary: #0f172a;
-      --text-secondary: #64748b;
-      --border-color: #e2e8f0;
+      --bg-color: #111111;
+      --card-bg: hsl(214, 73%, 39%);
+      --text-primary: hsl(0, 100%, 100%);
+      --text-secondary: #faf7f6;
+      --border-color: #110dec;
       
-      --priority-high: #ef4444;
-      --priority-med: #f59e0b;
-      --priority-low: #10b981;
+      --priority-high: #df0808;
+      --priority-med: #dd8e06;
+      --priority-low: #196e08;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
+    *{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:'Poppins',sans-serif;
+}
+body{
+    background:#0F172A;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:2rem 1rem;
+}
 
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-primary);
-      display: flex;
-      justify-content: center;
-      padding: 2rem 1rem;
-    }
+.app-container{
+    width:100%;
+    max-width:1200px;
+}
 
-    .app-container {
-      width: 100%;
-      max-width: 800px;
-    }
+.app-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    background:#1E293B;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
 
-    .app-header {
+
+    .container {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 1.5rem;
+
     }
+
 
     .subtitle {
       color: var(--text-secondary);
@@ -64,7 +82,7 @@
 
     .btn-primary {
       background-color: var(--primary-color);
-      color: white;
+      color: rgb(245, 243, 243);
     }
 
     .btn-primary:hover {
@@ -173,7 +191,7 @@
       padding: 0.15rem 0.4rem;
       border-radius: 4px;
       font-weight: 600;
-      color: white;
+      color: rgb(248, 240, 240);
     }
 
     .badge-course { background-color: #6366f1; }
@@ -185,7 +203,7 @@
     .modal {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.4);
+      background: hsla(0, 6%, 87%, 0.24);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -196,7 +214,7 @@
     }
 
     .modal-content {
-      background: white;
+      background: #363f8f;
       padding: 1.5rem;
       border-radius: 8px;
       width: 100%;
@@ -235,6 +253,128 @@
       padding: 3rem 1rem;
       color: var(--text-secondary);
     }
+  /* Dashboard Cards */
+
+.dashboard-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:#1E293B;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+    transition:.3s;
+    border:1px solid #334155;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    color:#94A3B8;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.card h1{
+    font-size:42px;
+    color:#3B82F6;
+}
+/* Search Box */
+
+.search-box{
+    flex:1;
+    min-width:250px;
+}
+
+.search-box input{
+    width:100%;
+    padding:12px 18px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:#0F172A;
+    color:#fff;
+    font-size:15px;
+    border:1px solid #334155;
+    transition:.3s;
+}
+
+.search-box input:focus{
+    border-color:#3B82F6;
+    box-shadow:0 0 12px rgba(59,130,246,.4);
+}
+/* Action Box */
+
+
+
+.delete-btn{
+    color:#EF4444;
+}
+
+.edit-btn:hover{
+    background:#22C55E;
+    color:#fff;
+}
+
+.delete-btn:hover{
+    background:#EF4444;
+    color:#fff;
+}
+
+.edit-btn:hover,.task-actions-box{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background:#0F172A;
+    padding:5px 8px;
+    border:1px solid #334155;
+    border-radius:10px;
+}
+
+
+.task-actions-box{
+    display:flex;
+    gap:8px;
+    background:#0F172A;
+    padding:6px;
+    border:1px solid #334155;
+    border-radius:10px;
+}
+
+.action-btn{
+    padding:6px 12px;
+    border:none;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.edit-btn{
+    background:#22C55E;
+    color:white;
+}
+
+.edit-btn:hover{
+    background:#16A34A;
+}
+
+.delete-btn{
+    background:#EF4444;
+    color:white;
+}
+
+.delete-btn:hover{
+    background:#DC2626;
+}
   </style>
 </head>
 <body>
@@ -251,7 +391,7 @@
     <section class="toolbar">
       <div class="filter-group">
         <label for="filter-course">Course:</label>
-        <select id="filter-course"><option value="ALL">All Courses</option></select>
+        <select id="filter-course"><option value="ALL">All Courses</option><option value="MATHS">MATHS</option></select>
 
         <label for="filter-priority">Priority:</label>
         <select id="filter-priority">
@@ -269,15 +409,62 @@
         </select>
       </div>
 
+      <div class="search-box">
+    <input type="text" id="search-task" placeholder=" Search tasks...">
+</div>
       <div class="stats">
-        <span id="task-counter">0 tasks remaining</span>
+        <span id="task-counter">1 task remaining</span>
       </div>
     </section>
 
     <!-- Task List Container -->
+    <section class="dashboard-cards">
+
+    <div class="card">
+        <h3>Total Tasks</h3>
+        <h1 id="total-tasks">1</h1>
+    </div>
+
+    <div class="card">
+        <h3>Pending</h3>
+        <h1 id="pending-tasks">1</h1>
+    </div>
+
+    <div class="card">
+        <h3>Completed</h3>
+        <h1 id="completed-tasks">0</h1>
+    </div>
+
+    <div class="card">
+        <h3>Overdue</h3>
+        <h1 id="overdue-tasks">0</h1>
+    </div>
+
+</section>
     <main class="task-list-container">
-      <ul id="task-list" class="task-list"></ul>
-      <div id="empty-state" class="empty-state">
+      <ul id="task-list" class="task-list"><li class="task-item">
+            <div class="task-left">
+              <input type="checkbox" class="task-checkbox" data-id="1785332412330">
+              <div class="task-details">
+                <h3 class="">Sprint 1 Assessment - Library Management System</h3>
+                <div class="task-meta">
+                  <span class="badge badge-course">MATHS</span>
+                  <span class="badge priority-HIGH">HIGH</span>
+                  <span>Due: 2026-08-08</span>
+                </div>
+              </div>
+            </div>
+     <div class="task-actions-box">
+    <button class="action-btn edit-btn" data-id="1785332412330" title="Edit">
+        Edit
+    </button>
+
+    <button class="action-btn delete-btn" data-id="1785332412330" title="Delete">
+                    Delete
+    </button>
+</div>
+          </li></ul>
+      <div id="empty-state" class="empty-state hidden">
         <p>No tasks found. Click "+ Add Task" to get started!</p>
       </div>
     </main>
@@ -319,7 +506,9 @@
 
         <div class="modal-actions">
           <button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Task</button>
+          <button type="submit" class="btn btn-primary" id="save-btn">
+Save Task
+</button>
         </div>
       </form>
     </div>
@@ -328,7 +517,7 @@
   <script>
     // State Management
     let tasks = JSON.parse(localStorage.getItem('student_tasks')) || [];
-
+let editingTaskId = null;
     // DOM Elements
     const taskList = document.getElementById('task-list');
     const emptyState = document.getElementById('empty-state');
@@ -343,6 +532,7 @@
     const filterCourse = document.getElementById('filter-course');
     const filterPriority = document.getElementById('filter-priority');
     const filterStatus = document.getElementById('filter-status');
+    const searchTask = document.getElementById("search-task");
 
     // Helper: Save to LocalStorage
     function saveTasks() {
@@ -355,6 +545,7 @@
       const selectedCourse = filterCourse.value;
       const selectedPriority = filterPriority.value;
       const selectedStatus = filterStatus.value;
+      const searchText = searchTask.value.toLowerCase();
 
       // Populate dynamic course filter dropdown options
       const courses = [...new Set(tasks.map(t => t.course.toUpperCase()))];
@@ -367,7 +558,13 @@
         const matchesPriority = selectedPriority === 'ALL' || task.priority === selectedPriority;
         const matchesStatus = selectedStatus === 'ALL' || 
           (selectedStatus === 'COMPLETED' ? task.completed : !task.completed);
-        return matchesCourse && matchesPriority && matchesStatus;
+        const matchesSearch =
+    task.title.toLowerCase().includes(searchText) ||
+    task.course.toLowerCase().includes(searchText);
+          return matchesCourse &&
+       matchesPriority &&
+       matchesStatus &&
+       matchesSearch;
       });
 
       // Sort by Due Date (ascending)
@@ -394,7 +591,15 @@
                 </div>
               </div>
             </div>
-            <button class="btn-icon delete-btn" data-id="${task.id}">&times;</button>
+     <div class="task-actions-box">
+    <button class="action-btn edit-btn" data-id="${task.id}" title="Edit">
+        Edit
+    </button>
+
+    <button class="action-btn delete-btn" data-id="${task.id}" title="Delete">
+                    Delete
+    </button>
+</div>
           `;
           taskList.appendChild(li);
         });
@@ -403,6 +608,19 @@
       // Update Remaining Tasks Count
       const remaining = tasks.filter(t => !t.completed).length;
       taskCounter.textContent = `${remaining} task${remaining === 1 ? '' : 's'} remaining`;
+      document.getElementById("total-tasks").textContent = tasks.length;
+
+document.getElementById("pending-tasks").textContent =
+tasks.filter(task => !task.completed).length;
+
+document.getElementById("completed-tasks").textContent =
+tasks.filter(task => task.completed).length;
+
+document.getElementById("overdue-tasks").textContent =
+tasks.filter(task =>
+!task.completed &&
+new Date(task.dueDate) < new Date()
+).length;
     }
 function escapeHtml(str) {
   if (!str) return "";
@@ -442,13 +660,30 @@ function escapeHtml(str) {
         completed: false
     };
 
+    if(editingTaskId){
+
+    const task = tasks.find(t => t.id === editingTaskId);
+
+    task.title = title;
+    task.course = course;
+    task.dueDate = dueDate;
+    task.priority = priority;
+
+    editingTaskId = null;
+
+}else{
+
     tasks.push(newTask);
+
+}
 
     localStorage.setItem("student_tasks", JSON.stringify(tasks));
 
     render();
 
     taskForm.reset();
+document.getElementById("save-btn").textContent = "Save Task";
+
 
     modal.classList.add("hidden");
 });
@@ -456,7 +691,24 @@ function escapeHtml(str) {
     taskList.addEventListener('click', (e) => {
       const id = e.target.dataset.id;
       if (!id) return;
+if (e.target.classList.contains("edit-btn")) {
 
+    const task = tasks.find(t => t.id === id);
+
+    if(task){
+
+        document.getElementById("task-title").value = task.title;
+        document.getElementById("task-course").value = task.course;
+        document.getElementById("task-due-date").value = task.dueDate;
+        document.getElementById("task-priority").value = task.priority;
+
+        editingTaskId = id;
+
+        document.getElementById("save-btn").textContent = "Update Task";
+        modal.classList.remove("hidden");
+    }
+
+}
       if (e.target.classList.contains('task-checkbox')) {
         const task = tasks.find(t => t.id === id);
         if (task) task.completed = e.target.checked;
@@ -471,6 +723,7 @@ function escapeHtml(str) {
 
     [filterCourse, filterPriority, filterStatus].forEach(select => {
     select.addEventListener('change', render);
+    searchTask.addEventListener("input", render);
     });
 
     // Initial Render
